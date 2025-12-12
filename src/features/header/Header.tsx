@@ -1,22 +1,23 @@
+import {motion} from "motion/react"
+import DesktopNav from "./navbar/DesktopNav";
 
-import { useEffect } from "react";
-import NavBar from "./navbar/NavBar";
-import { axiosClient } from "../../services/axiosClient";
+// type Props = {}
 
-type Props = {}
 
-const Header = (props: Props) => {
-  useEffect(()=>{
-    async function fetchData(){
-      const res = await axiosClient("/movie/popular");
-      console.log(res.data.results)
-    }
-    fetchData();
-  },[])
+const Header = () => {
+
 
   return (
-    <header>
-      <NavBar/>
+    <header className="w-full  border absolute flex justify-between items-center ">
+      <DesktopNav className="p-5 "/>
+      <motion.h1
+      className="text-5xl font-mont tracking-wider font-semibold text-primary"
+      initial={{y:-100, opacity: 0}}
+      animate={{y: 0, opacity : 1}}
+      transition={{duration: .4}}
+      >
+        Fynex
+      </motion.h1>
     </header>
   )
 }
