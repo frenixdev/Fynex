@@ -1,0 +1,65 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playwrite+NO:wght@100..400&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  /*? Page Colors */
+  --color-page: theme(--color-zinc-950);
+  --color-section: theme(--color-zinc-900);
+  --color-surface: theme(--color-zinc-800);
+
+  /*? Primary colors */
+  --color-primary: theme(--color-red-500);
+  --color-primay-hover: theme(--color-red-600);
+  --color-primay-soft: theme(--color-red-50);
+  --color-primay-border: theme(--color-red-300);
+  --color-primay-border-hover: theme(--color-red-400);
+
+  /*? Text colors */
+  --color-clr-text: whitesmoke;
+  --color-clr-para: theme(--color-zinc-200);
+  --color-clr-muted: theme(--color-zinc-400);
+  --color-clr-disabled: theme(--color-zinc-600);
+
+  /*? Border Colors  */
+  --color-border: theme(--color-zinc-700);
+  --color-border-hover: theme(--color-zinc-600);
+
+  /*? utility colors  */
+  --color-focus: theme(--color-red-300);
+  --color-ring: theme(--color-red-200);
+
+  /*? status colors  */
+  --color-sucess: theme(--color-emerald-50);
+  --color-sucess-text: theme(--color-emerald-700);
+
+  --color-warning: theme(--color-yellow-50);
+  --color-warning-text: theme(--color-yellow-700);
+
+  --color-error: theme(--color-red-50);
+  --color-error-text: theme(--color-red-700);
+
+  --color-info: theme(--color-blue-50);
+  --color-info-text: theme(--color-blue-700);
+
+  /*? shadowss */
+
+  --shadow-sm:
+    inset 0 1px 2px #ffffff30, 0 1px 2px #00000030, 0 2px 2px #00000015;
+  --shadow-md:
+    inset 0 1px 2px #ffffff50, 0 2px 4px #00000030, 0 4px 8px #00000015;
+  --shadow-lg:
+    inset 0 1px 2px #ffffff70, 0 4px 6px #00000030, 0 6px 10px #00000015;
+
+  /*? transitions  */
+  --transition-fast: 150ms;
+  --transition-md: 200ms;
+  --transition-slow: 1000ms;
+
+  /*? Fonts */
+  --font-playwrite: "Playwrite No";
+  --font-popins: "Poppins";
+  --font-mont: "Montserrat";
+  --font-inter: "Inter";
+}
+
