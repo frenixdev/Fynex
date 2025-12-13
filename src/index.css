@@ -36,7 +36,7 @@
   --color-warning: theme(--color-yellow-50);
   --color-warning-text: theme(--color-yellow-700);
 
-  --color-error: theme(--color-red-50);
+  --color-error: theme(--color-red-200);
   --color-error-text: theme(--color-red-700);
 
   --color-info: theme(--color-blue-50);
@@ -63,3 +63,10 @@
   --font-inter: "Inter";
 }
 
+#search-result::-webkit-scrollbar{
+  display: none;
+}
+
+#search-result{
+  scrollbar-width: none;
+}

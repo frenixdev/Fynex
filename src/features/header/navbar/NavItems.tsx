@@ -1,5 +1,5 @@
 import type { Variants } from "motion";
-import {motion} from "motion/react"
+import { motion } from "motion/react";
 import { Link } from "react-router";
 
 type Props = {
@@ -11,7 +11,6 @@ type NavItems = {
   name: string;
   link: string;
 };
-
 
 const navItems: NavItems[] = [
   {
@@ -35,18 +34,24 @@ const navItems: NavItems[] = [
     link: "/toprated",
   },
 ];
-const NavItems = ({variants, aniType ,className }: Props) => {
+const NavItems = ({ variants, aniType, className }: Props) => {
   return (
     <motion.ul
-    className={`${className} flex  gap-10 `}
-    variants={variants}
-    initial="hidden"
-    animate="visible"
+      className={`${className} items-cneter flex justify-around`}
+      variants={variants}
+      initial="hidden"
+      animate="visible"
     >
       {navItems.map((item) => (
         <motion.li
-        key={item.name}
-        variants={aniType}
+        className="border border-transparent"
+          key={item.name}
+          variants={aniType}
+          whileHover={{
+            y: -2,
+            borderBottom: `1px solid red`,
+            transition: { duration: 0.1 },
+          }}
         >
           <Link to={item.link}>{item.name}</Link>
         </motion.li>

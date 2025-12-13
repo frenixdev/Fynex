@@ -1,11 +1,13 @@
 import Header from "@/features/header/Header"
 
-type Props = {}
 
-const HomePage = (props: Props) => {
+// type Props = {}
+
+const HomePage = () => {
   return (
     < >
     <Header/>
+
     </>
   )
 }
