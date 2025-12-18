@@ -20,9 +20,7 @@ const Hero = () => {
       <div className="relative z-10 h-full w-1/2 bg-linear-to-r from-page from-60% to-transparent">
         <div className="absolute bottom-20 left-10 space-y-4">
           <MovieInfo data={trending[0]} />
-          <button className=" block cursor-pointer justify-self-end rounded-3xl bg-primary px-4 py-2 transition-all duration-150 hover:-translate-y-0.5 hover:bg-primay-hover">
-            Add to Favorite
-          </button>
+
         </div>
       </div>
       <img
