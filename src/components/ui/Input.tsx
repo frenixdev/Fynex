@@ -28,9 +28,9 @@ const Input = ({ className, ...props }: Props) => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.2 }}
-      className={`${className} flex items-center gap-3 overflow-hidden rounded-3xl border border-border focus-within:border-primary pr-5`}
+      className={`${className} flex bg-page items-center gap-3 overflow-hidden rounded-3xl border border-border focus-within:border-primary pr-5`}
     >
-      <div className="p-2 bg-page relative z-1">
+      <div className="p-2  relative z-1">
         <CiSearch className="text-3xl text-clr-muted" />
       </div>
 
@@ -38,7 +38,7 @@ const Input = ({ className, ...props }: Props) => {
       {...props}
         type="text"
         placeholder={placeholder.current}
-        className="overflow-y-hidden grow outline-none"
+        className="overflow-y-hidden grow outline-none "
       />
     </motion.div>
   );

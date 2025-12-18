@@ -5,6 +5,7 @@ import { InfinitySpin } from "react-loader-spinner";
 import { motion, AnimatePresence } from "motion/react";
 import ImageComp from "../../../components/ui/ImageComp";
 import Rating from "../../../components/ui/Rating";
+import MovieInfo from "./MovieInfo";
 
 const MovieDetails = () => {
   const movieId = useParams().id;
@@ -51,29 +52,7 @@ const MovieDetails = () => {
               alt={data!.title}
               className="rounded-lg shadow-2xl"
             />
-            <div className="text-clr-para">
-              <div className="">
-                <h2 className="font-gafia text-6xl font-bold text-clr-text text-shadow-sm">
-                  {data!.title}
-                </h2>
-                <div className="flex gap-5 text-xl">
-                  <p className="">{data!.release_date?.split("-")[0]} </p>
-                  {data!.runtime && (
-                    <p>
-                      {Math.floor(data!.runtime / 60)} hr {data!.runtime % 60}{" "}
-                      mins
-                    </p>
-                  )}
-                </div>
-              </div>
-              <Rating rating={data?.popularity ? data.popularity : 0} />
-              <div className="mt-10">
-                <p className="w-[60ch]">{data?.overview}</p>
-              </div>
-              <button className="ml-auto block cursor-pointer justify-self-end rounded-3xl bg-primary px-4 py-2 transition-all duration-150 hover:-translate-y-0.5 hover:bg-primay-hover">
-                Add to Favorite
-              </button>
-            </div>
+            {data && <MovieInfo data={data} />}
           </div>
         </section>
       )}

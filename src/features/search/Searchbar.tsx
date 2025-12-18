@@ -20,7 +20,6 @@ const Searchbar = ({ className }: Props) => {
     setShowResult(true);
   }, [data]);
 
-  console.log(showResult);
   return (
     <div className={`${className} relative`}>
       <Input
