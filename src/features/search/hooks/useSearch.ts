@@ -25,7 +25,7 @@ const useSearch = (query: string) => {
       });
       const resData: Data[] = res.data.results;
       const filtered = resData.filter(
-        (data) => data?.poster_path?.trim() || data?.backdrop_path?.trim(),
+        (data) => data?.poster_path?.trim() && data?.backdrop_path?.trim(),
       );
       if (!filtered.length) setNotMatched(true);
       setData(filtered);

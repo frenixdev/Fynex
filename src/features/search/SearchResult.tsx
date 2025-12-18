@@ -16,9 +16,7 @@ const SearchResult = ({ data, closeResult }: Props) => {
   useEffect(() => {
     function handleClick(e: MouseEvent) {
       const target = e.composedPath();
-      // console.log("clicked")
       if (!resultBoxRef.current) return;
-      console.log("passed")
       if (!target.includes(resultBoxRef!.current)) closeResult();
     }
     document.addEventListener("click", handleClick);
