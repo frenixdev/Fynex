@@ -1,8 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import useTrendingStore from "@/store/Store";
 import { tmdb } from "@/services/tmdbClient";
 import type { MovieData } from "@/features/details/MovieData";
-import Rating from "../../components/ui/Rating";
 import MovieInfo from "../details/components/MovieInfo";
 
 const Hero = () => {

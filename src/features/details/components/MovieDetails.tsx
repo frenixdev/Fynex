@@ -4,7 +4,6 @@ import { tmdb } from "../../../services/tmdbClient";
 import { InfinitySpin } from "react-loader-spinner";
 import { motion, AnimatePresence } from "motion/react";
 import ImageComp from "../../../components/ui/ImageComp";
-import Rating from "../../../components/ui/Rating";
 import MovieInfo from "./MovieInfo";
 
 const MovieDetails = () => {
@@ -28,16 +27,6 @@ const MovieDetails = () => {
           <InfinitySpin width="200" color="red" />
         </motion.div>
       </AnimatePresence>
-      {/*
-  adult?: boolean;
-  original_language?: string;
-  overview?: string;
-  popularity?: number;
-  poster_path: string;
-  release_data?: string;
-  title?: string;
-  vote_average: number;
-  vote_count: number; */}
       {hasLoaded && (
         <section
           className="relative h-screen w-full bg-cover bg-no-repeat"

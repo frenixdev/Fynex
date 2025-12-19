@@ -7,7 +7,7 @@ type Props = {
   className: string;
 };
 
-const ImageComp = ({ url, className, alt, }: Props) => {
+const ImageComp = ({ url, alt, }: Props) => {
   const [imgLoaded, setImgLoaded] = useState(false);
 
   useEffect(() => {
@@ -25,7 +25,7 @@ const ImageComp = ({ url, className, alt, }: Props) => {
         {!imgLoaded && (
           <motion.div
             key="placeholder"
-            className="rounded-base flex h-100 w-150 animate-pulse items-center justify-center bg-black rounded-md"
+            className="rounded-base flex h-100 w-80 animate-pulse items-center justify-center bg-black rounded-md"
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 1.05, opacity: 0 }}

@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import type { Data } from "./hooks/useSearch";
-import { tmdb } from "../../services/tmdbClient";
+import { tmdb } from "@/services/tmdbClient";
 import { Link } from "react-router";
 import { useEffect, useRef } from "react";
 

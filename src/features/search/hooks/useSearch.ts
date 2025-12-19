@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { axiosClient } from "../../../services/axiosClient";
-import { tmdb } from "../../../services/tmdbClient";
+import { axiosClient } from "@/services/axiosClient";
+import { tmdb } from "@/services/tmdbClient";
 
 export type Data = {
   id: number;

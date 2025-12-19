@@ -2,8 +2,6 @@ import { motion } from "motion/react";
 import DesktopNav from "./navbar/DesktopNav";
 import SearchBarWrapper from "../search/SearchBarWrapper";
 
-// type Props = {}
-
 const Header = () => {
   return (
     <header className="absolute z-99 flex w-full items-center justify-between bg-linear-to-b from-page to-transparent">
