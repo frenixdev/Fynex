@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 type Props = {
   url: string;
   alt: string;
-  className: string;
 };
 
 const ImageComp = ({ url, alt, }: Props) => {
@@ -25,7 +24,7 @@ const ImageComp = ({ url, alt, }: Props) => {
         {!imgLoaded && (
           <motion.div
             key="placeholder"
-            className="rounded-base flex h-100 w-80 animate-pulse items-center justify-center bg-black rounded-md"
+            className="rounded-base flex h-full w-full animate-pulse items-center justify-center bg-black rounded-md"
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 1.05, opacity: 0 }}
@@ -59,7 +58,7 @@ const ImageComp = ({ url, alt, }: Props) => {
             exit={{ scale: 0.8, opacity: 0 }}
             transition={{ duration: .1 }}
             alt={alt}
-            className={`h-100 w-fit object-cover rounded-md`}
+            className={`h-full w-full object-cover rounded-md`}
             src={url}
             onLoad={() => setImgLoaded(true)}
           />

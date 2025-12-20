@@ -1,9 +1,9 @@
 import { useParams } from "react-router";
 import useFetchMovie from "../useFetchMovie";
-import { tmdb } from "../../../services/tmdbClient";
+import { tmdb } from "@/services/tmdbClient";
 import { InfinitySpin } from "react-loader-spinner";
 import { motion, AnimatePresence } from "motion/react";
-import ImageComp from "../../../components/ui/ImageComp";
+import ImageComp from "@/components/ui/ImageComp";
 import MovieInfo from "./MovieInfo";
 
 const MovieDetails = () => {
@@ -31,15 +31,15 @@ const MovieDetails = () => {
         <section
           className="relative h-screen w-full bg-cover bg-no-repeat"
           style={{
-            backgroundImage: `url('${tmdb.getBackdrop("original", data!.backdrop_path)}')`,
+            backgroundImage: `url('${tmdb.getBackdrop(data!.backdrop_path)}')`,
           }}
         >
           <div className="overlay absolute inset-0 bg-black/60" />
           <div className="absolute bottom-0 left-0 flex gap-10 px-20 py-10 backdrop:blur-2xl">
             <ImageComp
-              url={tmdb.getImage(500, data!.poster_path)}
+              url={tmdb.getImage(data!.poster_path, 500)}
               alt={data!.title}
-              className="rounded-lg shadow-2xl"
+
             />
             {data && <MovieInfo data={data} />}
           </div>

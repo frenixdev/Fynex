@@ -1,7 +1,8 @@
-import { motion, type MotionProps } from "motion/react";
+import { AnimatePresence, motion, type MotionProps } from "motion/react";
 import { CiSearch } from "react-icons/ci";
-import type { InputHTMLAttributes } from "react";
-import { useRef } from "react";
+import { RxCross1 } from "react-icons/rx";
+import type { InputHTMLAttributes, Ref } from "react";
+import { useEffect, useRef } from "react";
 
 const placeholders = [
   "Search for a thrilling mystery...",
@@ -15,31 +16,40 @@ const placeholders = [
 ];
 
 type Props = {
-  className: string;
+
+  isOpen: boolean;
+
+  toggleOpen: () => void;
 } & InputHTMLAttributes<HTMLInputElement> &
   MotionProps;
 
-const Input = ({ className, ...props }: Props) => {
+const Input = ({ isOpen, toggleOpen, ...props }: Props) => {
   const placeholder = useRef(
-    placeholders[Math.floor(Math.random() * placeholders.length)]
+    placeholders[Math.floor(Math.random() * placeholders.length)],
   );
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  useEffect(()=>{
+    isOpen && inputRef?.current?.focus()
+  })
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.2 }}
-      className={`${className} flex bg-page items-center gap-3 overflow-hidden rounded-3xl border border-border focus-within:border-primary pr-5`}
-    >
-      <div className="p-2  relative z-1">
-        <CiSearch className="text-3xl text-clr-muted" />
-      </div>
+    <motion.div className="search-input-comp relative flex rounded-3xl bg-section  overflow-hidden">
+      <button className="cursor-pointer p-4 bg-page" onClick={toggleOpen}>
+        {isOpen ? <RxCross1 /> : <CiSearch />}
+      </button>
 
-      <input
-      {...props}
-        type="text"
-        placeholder={placeholder.current}
-        className="overflow-y-hidden grow outline-none "
-      />
+      <AnimatePresence>
+        {isOpen && (
+          <motion.input
+            ref={inputRef}
+            initial={{ width: "0rem" }}
+            exit={{ width: "0rem" }}
+            animate={{ width: "20rem" }}
+            className={`overflow-hidden ml-2 outline-none ${isOpen ? "inline-block" : "hidden"}`}
+            placeholder={placeholder.current}
+            {...props}
+          />
+        )}
+      </AnimatePresence>
     </motion.div>
   );
 };

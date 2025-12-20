@@ -8,4 +8,13 @@ export default defineConfig({
   resolve: {
     alias: [{ find: "@", replacement: path.resolve(__dirname, "src") }],
   },
+  server: {
+    proxy: {
+      "/tmdb-image": {
+        target: "https://image.tmdb.org",
+        changeOrigin: true,
+        rewrite: (path) => path.replace("/tmdb-image", ""),
+      },
+    },
+  },
 });

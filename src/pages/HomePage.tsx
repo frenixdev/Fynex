@@ -9,6 +9,7 @@ const HomePage = () => {
     < >
     <Header/>
     <Hero/>
+
     </>
   )
 }

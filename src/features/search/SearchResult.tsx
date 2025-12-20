@@ -2,34 +2,26 @@ import { motion } from "motion/react";
 import type { Data } from "./hooks/useSearch";
 import { tmdb } from "@/services/tmdbClient";
 import { Link } from "react-router";
-import { useEffect, useRef } from "react";
+
+import ImageComp from "@/components/ui/ImageComp";
 
 type Props = {
   data: Data[] | undefined;
-  closeResult: () => void;
+  loading: boolean;
+
 };
 
-const SearchResult = ({ data, closeResult }: Props) => {
-  const resultBoxRef = useRef(null);
+const SearchResult = ({ data, loading }: Props) => {
 
 
-  useEffect(() => {
-    function handleClick(e: MouseEvent) {
-      const target = e.composedPath();
-      if (!resultBoxRef.current) return;
-      if (!target.includes(resultBoxRef!.current)) closeResult();
-    }
-    document.addEventListener("click", handleClick);
-    return ()=> document.removeEventListener("click", handleClick)
-  }, []);
   return (
     <motion.ul
-      ref={resultBoxRef}
       id="search-result"
       initial={{ y: 50, opacity: 0, scale: 0.8 }}
-      animate={{ y: 0, opacity: 1, scale: 1 }}
-      exit={{y:20, opacity:0 , scale:0.8}}
-      className="absolute top-[120%] left-1/2 -z-10 max-h-150 w-full translate-x-[-50%] overflow-y-scroll rounded-md bg-section p-3 shadow-sm"
+      animate={{ y: 0, opacity: 1, scale: 1 , transition: { delay: .3}}}
+      exit={{ y: 20, opacity: 0, scale: 0.8 }}
+
+      className=" w-full absolute bottom-0 right-0 bg-section z-200 max-h-150 translate-y-[102%] overflow-y-scroll mt-3 rounded-md px-2"
     >
       {data?.map((item) => (
         <motion.li
@@ -46,14 +38,16 @@ const SearchResult = ({ data, closeResult }: Props) => {
           className="my-2 overflow-hidden rounded-sm bg-surface font-mont shadow-sm"
         >
           <Link to={`/details/${item.id}`} className="flex gap-4">
-            <img
-              src={tmdb.getImage(
-                92,
-                item.poster_path ? item.poster_path : item.backdrop_path,
-              )}
-              alt={item.title}
-              className="w-12 object-cover"
-            />
+            <div className="aspect-9/12 h-20">
+              <ImageComp
+                url={tmdb.getImage(
+                  item.poster_path ? item.poster_path : item.backdrop_path,
+                  92,
+                )}
+                alt=""
+              />
+            </div>
+
             <div className="space-y-1 pt-1">
               <p className="text-sm leading-4 font-semibold text-clr-text">
                 {item?.title}

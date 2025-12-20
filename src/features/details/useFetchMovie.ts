@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { axiosClient } from "../../services/axiosClient";
+import { axiosClient } from "@/services/axiosClient";
 import type { MovieData } from "./MovieData";
 
 
