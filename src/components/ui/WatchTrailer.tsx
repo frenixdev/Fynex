@@ -1,9 +1,9 @@
 import { motion } from "motion/react";
 import { useEffect, useState } from "react";
-import { axiosClient } from "../../services/axiosClient";
-
-interface Props {
-  id: number;
+import { axiosClient } from "@/services/axiosClient";
+import type { HTMLMotionProps } from "motion/react";
+interface Props extends HTMLMotionProps<"a"> {
+  movieId: number;
 }
 
 interface VideoLinkType {
@@ -12,7 +12,7 @@ interface VideoLinkType {
   site: string;
   key: string;
 }
-const WatchTrailer = ({ id }: Props) => {
+const WatchTrailer = ({ movieId: id, variants }: Props) => {
   const [videoId, setVideoId] = useState<string | null>(null);
   useEffect(() => {
     async function fetchUrl() {
@@ -29,12 +29,10 @@ const WatchTrailer = ({ id }: Props) => {
   }, []);
   return (
     <motion.a
-    initial={{y:-20 , opacity: 0}}
-    animate={{y:0 , opacity: 1}}
-    transition={{duration: 0.3 }}
+      variants={variants}
       href={videoId ? `https://www.youtube.com/watch?v=${videoId}` : "#"}
       target="_blank"
-      className="border border-primay-border p-3 bg-black/10 backdrop-blur-3xl rounded-md"
+      className="rounded-md border border-primay-border bg-black/10 p-3 backdrop-blur-3xl"
     >
       Watch Trailer
     </motion.a>

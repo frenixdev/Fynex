@@ -1,4 +1,4 @@
-import MovieDetails from "../features/details/components/MovieDetails";
+import MovieDetails from "@/features/details/components/MovieDetails";
 
 const DetailsPage = () => {
   return (

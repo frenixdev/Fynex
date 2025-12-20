@@ -8,34 +8,23 @@ import ImageComp from "@/components/ui/ImageComp";
 type Props = {
   data: Data[] | undefined;
   loading: boolean;
-
 };
 
-const SearchResult = ({ data, loading }: Props) => {
-
-
+const SearchResult = ({ data }: Props) => {
   return (
     <motion.ul
       id="search-result"
       initial={{ y: 50, opacity: 0, scale: 0.8 }}
-      animate={{ y: 0, opacity: 1, scale: 1 , transition: { delay: .3}}}
+      animate={{ y: 0, opacity: 1, scale: 1, transition: { delay: 0.3 } }}
       exit={{ y: 20, opacity: 0, scale: 0.8 }}
-
-      className=" w-full absolute bottom-0 right-0 bg-section z-200 max-h-150 translate-y-[102%] overflow-y-scroll mt-3 rounded-md px-2"
+      className="absolute left-1/2 bottom-0 z-200 max-h-150 w-9/10 translate-y-[101%] -translate-x-[50%] overflow-y-scroll rounded-md bg-section "
     >
       {data?.map((item) => (
         <motion.li
           initial={{ y: -20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          // transition={{duration: .2}}
-          whileHover={{
-            scale: 1.05,
-            transition: {
-              duration: 0.1,
-            },
-          }}
           key={item.id}
-          className="my-2 overflow-hidden rounded-sm bg-surface font-mont shadow-sm"
+          className="overflow-hidden rounded-sm hover:bg-surface transition-all duration-100 font-mont my-0.5"
         >
           <Link to={`/details/${item.id}`} className="flex gap-4">
             <div className="aspect-9/12 h-20">

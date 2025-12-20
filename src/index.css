@@ -62,6 +62,7 @@
   --font-mont: "Montserrat";
   --font-inter: "Inter";
   --font-gafia: "gafia";
+  --font-heading: "heading";
 }
 
 #search-result::-webkit-scrollbar{

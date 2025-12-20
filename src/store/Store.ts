@@ -1,6 +1,6 @@
 import { create } from "zustand";
-import type { MovieData } from "../features/details/MovieData";
-import { axiosClient } from "../services/axiosClient";
+import type { MovieData } from "@/features/details/MovieData";
+import { axiosClient } from "@/services/axiosClient";
 interface TrendingStore {
   trending: MovieData[];
   getTrendingData: () => Promise<void>;

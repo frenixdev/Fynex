@@ -5,6 +5,11 @@ html {
   font-family: "gafia";
   src: url("/fonts/Gafiya-Regular.otf");
 }
+@font-face {
+  font-family: "heading";
+  src: url("/fonts/Aestera.ttf");
+}
+
 body{
   position:absolute;
   inset: 0;

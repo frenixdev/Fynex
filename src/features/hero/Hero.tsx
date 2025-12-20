@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import useTrendingStore from "@/store/Store";
 import { tmdb } from "@/services/tmdbClient";
 import { motion } from "motion/react";
-import ShowInfo from "../../components/ui/ShowInfo";
+import ShowInfo from "@/components/ui/ShowInfo";
 
 
 const index = 0;

@@ -8,7 +8,7 @@ function Rating({ rating }:Props) {
   const fillPercentage = (rating / 5) * 100;
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-2 w-fit  ">
       <div className="relative text-yellow-400 text-2xl">
         <div className="text-gray-300">★★★★★</div>
         <div

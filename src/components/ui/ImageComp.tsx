@@ -58,7 +58,7 @@ const ImageComp = ({ url, alt, }: Props) => {
             exit={{ scale: 0.8, opacity: 0 }}
             transition={{ duration: .1 }}
             alt={alt}
-            className={`h-full w-full object-cover rounded-md`}
+            className={`h-full w-full object-cover `}
             src={url}
             onLoad={() => setImgLoaded(true)}
           />

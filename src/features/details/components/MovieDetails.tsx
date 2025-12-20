@@ -4,7 +4,7 @@ import { tmdb } from "@/services/tmdbClient";
 import { InfinitySpin } from "react-loader-spinner";
 import { motion, AnimatePresence } from "motion/react";
 import ImageComp from "@/components/ui/ImageComp";
-import MovieInfo from "./MovieInfo";
+import ShowInfo from "@/components/ui/ShowInfo";
 
 const MovieDetails = () => {
   const movieId = useParams().id;
@@ -29,19 +29,23 @@ const MovieDetails = () => {
       </AnimatePresence>
       {hasLoaded && (
         <section
-          className="relative h-screen w-full bg-cover bg-no-repeat"
+          className="relative h-auto w-full overflow-x-hidden bg-cover bg-no-repeat md:h-screen"
           style={{
             backgroundImage: `url('${tmdb.getBackdrop(data!.backdrop_path)}')`,
           }}
         >
           <div className="overlay absolute inset-0 bg-black/60" />
-          <div className="absolute bottom-0 left-0 flex gap-10 px-20 py-10 backdrop:blur-2xl">
-            <ImageComp
-              url={tmdb.getImage(data!.poster_path, 500)}
-              alt={data!.title}
-
-            />
-            {data && <MovieInfo data={data} />}
+          <div className="relative flex flex-col gap-10 md:absolute md:bottom-0 md:left-0 md:flex-row md:px-20 md:py-10">
+            <div
+              id="img-wrapper"
+              className="m-auto mt-10 aspect-9/13 w-60 overflow-hidden rounded-md md:h-100 md:w-90"
+            >
+              <ImageComp
+                url={tmdb.getImage(data!.poster_path, 500)}
+                alt={data!.title}
+              />
+            </div>
+            {data && <ShowInfo data={data} />}
           </div>
         </section>
       )}
