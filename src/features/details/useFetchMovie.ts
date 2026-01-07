@@ -2,8 +2,6 @@ import { useEffect, useState } from "react";
 import { axiosClient } from "@/services/axiosClient";
 import type { MovieData } from "./MovieData";
 
-
-
 export default function useFetchMovie(movieId: number) {
   const [data, setData] = useState<MovieData | undefined>(undefined);
   const [hasLoaded , setHasLoaded] = useState(false)
